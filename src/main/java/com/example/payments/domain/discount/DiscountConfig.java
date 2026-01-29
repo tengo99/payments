@@ -10,9 +10,6 @@ public class DiscountConfig {
 
     @Bean
     public DiscountCalculator discountCalculator() {
-        return new DiscountCalculator(List.of(
-                new VipFixedDiscountPolicy(),
-                new VvipRateDiscountPolicy()
-        ));
+        return new DiscountCalculator();
     }
 }

@@ -27,7 +27,7 @@ public class Order {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     private Member member;
 
-    // “결제 저장”에 필요한 스냅샷(결제 당시 등급)
+    // 결제 저장에 필요한 스냅샷(결제 당시 등급)
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private MemberGrade memberGradeAtOrder;
@@ -42,6 +42,13 @@ public class Order {
 
     @Column(nullable = false)
     private LocalDateTime paidAt;
+
+    @OneToMany(
+            mappedBy = "order",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
+    private java.util.List<OrderDiscountSnapshot> discountSnapshots = new java.util.ArrayList<>();
 
     public static Order paid(
             Member member,
@@ -61,4 +68,9 @@ public class Order {
         o.memberGradeAtOrder = member.getGrade(); // 결제 당시 등급 스냅샷
         return o;
     }
+
+    public void addDiscountSnapshot(OrderDiscountSnapshot snapshot) {
+        this.discountSnapshots.add(snapshot);
+    }
+
 }
